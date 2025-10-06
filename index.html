@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Details Dashboard</title>
+
+  <!-- Load Tailwind CSS from CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load External Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Configure Tailwind with custom theme -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            'primary-orange': '#FF6B00',
+            'accent-blue': '#2563EB',
+            'light-gray': '#F5F7FA',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Load Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-light-gray min-h-screen font-sans">
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+    <!-- Header -->
+    <header class="mb-8">
+      <h1 class="text-4xl font-extrabold text-gray-900 leading-tight">
+        Property Valuation & Details
+      </h1>
+      <p class="text-gray-500 text-lg mt-1">123 Main St, Springfield, IL 62704</p>
+    </header>
+
+    <!-- Tabs Navigation -->
+    <div class="border-b border-gray-200 mb-8 overflow-x-auto whitespace-nowrap">
+      <nav class="flex space-x-8 -mb-px">
+        <a href="#" class="tab-active py-4 text-base font-semibold text-gray-900 transition duration-150 ease-in-out">
+          Overview
+        </a>
+        <a href="#" class="py-4 text-base font-medium text-gray-500 hover:text-gray-700 transition duration-150 ease-in-out">
+          Photos
+        </a>
+        <a href="#" class="py-4 text-base font-medium text-gray-500 hover:text-gray-700 transition duration-150 ease-in-out">
+          Valuation
+        </a>
+        <a href="#" class="py-4 text-base font-medium text-gray-500 hover:text-gray-700 transition duration-150 ease-in-out">
+          Documentation
+        </a>
+      </nav>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 lg:gap-8">
+      
+      <!-- Main Content -->
+      <main class="lg:col-span-8 space-y-8">
+
+        <!-- 1. Property Info Card -->
+        <div class="bg-white p-6 md:p-8 shadow-lg rounded-xl border border-gray-100">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl md:text-2xl font-semibold text-gray-900">Property Info</h2>
+            <!-- Icon -->
+            <i data-lucide="chevrons-up-down" class="text-gray-400 w-6 h-6"></i>
+          </div>
+          <!-- Details Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
+            <!-- Bedrooms -->
+            <div class="flex items-center space-x-4 p-4 bg-light-gray rounded-lg">
+              <i data-lucide="bed-double" class="w-6 h-6 text-accent-blue"></i>
+              <div>
+                <p class="text-sm text-gray-500">Bedrooms</p>
+                <p class="text-xl font-bold text-gray-900">3</p>
+              </div>
+            </div>
+            <!-- Bathrooms -->
+            <div class="flex items-center space-x-4 p-4 bg-light-gray rounded-lg">
+              <i data-lucide="bath" class="w-6 h-6 text-accent-blue"></i>
+              <div>
+                <p class="text-sm text-gray-500">Bathrooms</p>
+                <p class="text-xl font-bold text-gray-900">2.5</p>
+              </div>
+            </div>
+            <!-- Square Footage -->
+            <div class="col-span-2 sm:col-span-1 flex items-center space-x-4 p-4 bg-light-gray rounded-lg">
+              <i data-lucide="ruler" class="w-6 h-6 text-accent-blue"></i>
+              <div>
+                <p class="text-sm text-gray-500">Sq. Footage</p>
+                <p class="text-xl font-bold text-gray-900">1,850 sqft</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Description Card -->
+        <div class="bg-white p-6 md:p-8 shadow-lg rounded-xl border border-gray-100">
+          <h2 class="text-xl md:text-2xl font-semibold text-gray-900 mb-4">Description</h2>
+          <p class="text-gray-600 leading-relaxed text-base">
+            This stunning two-story home offers an open-concept living space flooded with natural light. Features include a modern kitchen with quartz countertops, a spacious master suite, and an attached two-car garage. Located in a vibrant, family-friendly neighborhood with excellent schools and easy access to local parks and amenities.
+          </p>
+          <p class="text-primary-orange font-medium mt-4 cursor-pointer hover:underline text-base">Read More</p>
+        </div>
+
+        <!-- 3. Valuation Summary Card -->
+        <div class="bg-white p-6 md:p-8 shadow-lg rounded-xl border border-gray-100">
+          <h2 class="text-xl md:text-2xl font-semibold text-gray-900 mb-6">Valuation Summary</h2>
+
+          <!-- Main Valuation Display -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between border-b pb-6 mb-6">
+            <div>
+              <p class="text-xl text-gray-500">Estimated Value</p>
+              <div class="flex items-baseline space-x-2">
+                <span class="text-5xl md:text-6xl font-extrabold text-gray-900 tracking-tight">$315,000</span>
+                <span class="text-green-600 font-semibold text-lg">+1.5%</span>
+                <span class="text-gray-500 text-sm">(YoY)</span>
+              </div>
+            </div>
+            <button class="mt-4 sm:mt-0 px-6 py-3 bg-primary-orange text-white font-semibold rounded-lg shadow-md hover:bg-orange-600 transition duration-200">
+              See Comps
+            </button>
+          </div>
+
+          <!-- Placeholder for Chart -->
+          <div class="h-64 bg-gray-50 flex items-center justify-center rounded-lg border border-gray-200 mb-6">
+            <span class="text-gray-400 text-lg">Valuation Trend Chart Placeholder</span>
+          </div>
+
+          <!-- Metrics Grid -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="text-center">
+              <p class="text-sm text-gray-500">Max Value</p>
+              <p class="text-lg font-semibold text-gray-900">$330k</p>
+            </div>
+            <div class="text-center">
+              <p class="text-sm text-gray-500">Min Value</p>
+              <p class="text-lg font-semibold text-gray-900">$295k</p>
+            </div>
+            <div class="text-center">
+              <p class="text-sm text-gray-500">Last Sold</p>
+              <p class="text-lg font-semibold text-gray-900">$250k</p>
+            </div>
+            <div class="text-center">
+              <p class="text-sm text-gray-500">Est. Rent</p>
+              <p class="text-lg font-semibold text-gray-900">$2,100/mo</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Photo Gallery -->
+        <div class="bg-white p-6 md:p-8 shadow-lg rounded-xl border border-gray-100">
+          <h2 class="text-xl md:text-2xl font-semibold text-gray-900 mb-6">Photo Gallery (9)</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div class="aspect-video bg-gray-200 rounded-lg overflow-hidden flex items-center justify-center">
+              <img src="https://placehold.co/400x300/e5e7eb/4b5563?text=Kitchen" alt="Kitchen" class="w-full h-full object-cover" />
+            </div>
+            <div class="aspect-video bg-gray-200 rounded-lg overflow-hidden flex items-center justify-center">
+              <img src="https://placehold.co/400x300/e5e7eb/4b5563?text=Exterior" alt="Exterior" class="w-full h-full object-cover" />
+            </div>
+            <div class="aspect-video bg-gray-200 rounded-lg overflow-hidden flex items-center justify-center">
+              <img src="https://placehold.co/400x300/e5e7eb/4b5563?text=Living+Room" alt="Living Room" class="w-full h-full object-cover" />
+            </div>
+            <div class="aspect-video bg-gray-200 rounded-lg overflow-hidden flex items-center justify-center sm:col-span-3 lg:col-span-1">
+              <img src="https://placehold.co/400x300/e5e7eb/4b5563?text=Bathroom" alt="Bathroom" class="w-full h-full object-cover" />
+            </div>
+            <div class="aspect-video bg-gray-200 rounded-lg overflow-hidden flex items-center justify-center sm:col-span-3 lg:col-span-2">
+              <img src="https://placehold.co/800x300/e5e7eb/4b5563?text=Backyard+%26+Patio" alt="Backyard & Patio" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="lg:col-span-4 mt-8 lg:mt-0">
+        <!-- Valuation Panel -->
+        <div class="bg-accent-blue p-6 md:p-8 shadow-xl rounded-xl">
+          <h3 class="text-2xl font-bold text-white mb-2">Valuation Panel</h3>
+          <p class="text-blue-200 mb-6">Get access to your full, official property report.</p>
+          <!-- Features List -->
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-white flex-shrink-0 mt-0.5"></i>
+              <p class="text-white text-base font-medium">Full property history report</p>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-white flex-shrink-0 mt-0.5"></i>
+              <p class="text-white text-base font-medium">Recent local sales comparables</p>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-white flex-shrink-0 mt-0.5"></i>
+              <p class="text-white text-base font-medium">Detailed neighborhood analysis</p>
+            </li>
+            <li class="flex items-start space-x-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-white flex-shrink-0 mt-0.5"></i>
+              <p class="text-white text-base font-medium">Future growth projections</p>
+            </li>
+          </ul>
+          <!-- CTA Button -->
+          <button class="w-full px-6 py-3 bg-primary-orange text-white text-lg font-bold rounded-lg shadow-lg hover:bg-orange-600 transition duration-200">
+            View Full Report
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Initialize Lucide Icons -->
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>

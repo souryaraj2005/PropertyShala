@@ -1,0 +1,7 @@
+/* Custom styles for tab navigation */
+
+.tab-active {
+  border-b-2 border-primary-orange;
+  color: #FF6B00; /* same as 'primary-orange' */
+  font-weight: 700;
+}
